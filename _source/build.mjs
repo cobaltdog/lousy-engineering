@@ -561,8 +561,6 @@ const rows = REGISTER.map((m) => {
     ${on ? `<a href="${m.code.toLowerCase()}/index.html">` : '<div>'}
       <span class="r-code mono">${esc(m.code)}</span>
       <span class="r-name">${esc(m.name)}</span>
-      <span class="r-grade mono">${esc(m.grade)}</span>
-      <span class="r-status"><span class="pill pill-green">${esc(m.status)}</span></span>
       <span class="r-port mono">${on ? `Open ${ICONS.arrow}` : 'Not yet ported'}</span>
     ${on ? '</a>' : '</div>'}
   </li>`;
@@ -587,7 +585,7 @@ write(path.join(OUT, 'index.html'), shell({
           <input class="reg-filter" type="search" placeholder="Filter modules…" aria-label="Filter modules">
         </div>
       </header>
-      <div class="reg-cols mono" aria-hidden="true"><span>Code</span><span>Module</span><span>Grade</span><span>Status</span><span></span></div>
+      <div class="reg-cols mono" aria-hidden="true"><span>Code</span><span>Module</span><span></span></div>
       <ol class="reg-list">${rows}</ol>
     </section>
   </main>`,

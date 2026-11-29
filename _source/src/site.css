@@ -172,7 +172,7 @@ kbd { font: 500 11px/1 var(--f-mono); padding: 3px 5px; border: 1px solid var(--
 .chip:hover { color: var(--ink); border-color: var(--ink); }
 .chip.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .reg-filter { height: 30px; width: 200px; padding: 0 10px; border: 1px solid var(--rule-strong); border-radius: var(--r); background: var(--panel); color: var(--ink); font: 14px var(--f-body); }
-.reg-cols, .reg-row > a, .reg-row > div { display: grid; grid-template-columns: 110px minmax(0, 1fr) 80px 150px 150px; align-items: center; gap: 16px; padding: 0 16px; }
+.reg-cols, .reg-row > a, .reg-row > div { display: grid; grid-template-columns: 110px minmax(0, 1fr) 150px; align-items: center; gap: 16px; padding: 0 16px; }
 .reg-cols { height: 36px; color: var(--muted); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--ink); }
 .reg-list { list-style: none; margin: 0; padding: 0; }
 .reg-row { border-bottom: 1px solid var(--rule); }
@@ -434,7 +434,7 @@ span[class^="bg-"] { padding: 0 3px; border-radius: 3px; }
   .topbar { grid-template-columns: 1fr auto; padding: 0 16px; }
   .cols { grid-template-columns: 1fr; }
   .reg-cols { display: none; }
-  .reg-row > a, .reg-row > div { grid-template-columns: 80px 1fr auto; padding: 12px; }
+  .reg-row > a, .reg-row > div { grid-template-columns: 80px 1fr; padding: 12px; }
   .reg-row .r-status, .reg-row .r-port { display: none; }
   .home, .course-main { padding: 0 18px 64px; }
   .sheet-dl { margin-left: 0; padding-left: 0; border-left: 0; }
