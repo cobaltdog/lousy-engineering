@@ -535,3 +535,18 @@ span[class^="bg-"] { padding: 0 3px; border-radius: 3px; }
 .tagline:focus-visible { outline-offset: 8px; }
 .course-prose { max-width: 860px; margin: 8px 0 24px; }
 .course-prose .code { max-width: none; }
+
+/* ---------- first-visit notice ---------- */
+html.ack-open { overflow: hidden; }
+.ack { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 20px; background: rgba(13, 15, 18, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: ack-in .3s var(--ease); }
+.ack[hidden] { display: none; }
+.ack.closing { opacity: 0; transition: opacity .25s var(--ease); }
+.ack-card { width: min(560px, 100%); padding: 32px 32px 28px; background: var(--panel); border: 1px solid var(--ink); box-shadow: 0 30px 80px -20px rgba(0,0,0,.5); border-top: 4px solid var(--accent); }
+.ack-card h2 { font: 400 40px/1.05 var(--f-display); margin: 0 0 16px; letter-spacing: -.01em; }
+.ack-card p { margin: 0 0 12px; color: var(--ink-2); }
+.ack-card a:not(.btn) { color: var(--accent-ink); text-underline-offset: 3px; }
+.ack-small { font-size: 13.5px; color: var(--muted) !important; }
+.ack-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.ack-actions .btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+@keyframes ack-in { from { opacity: 0; } to { opacity: 1; } }
+@media print { .ack { display: none !important; } }

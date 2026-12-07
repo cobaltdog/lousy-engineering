@@ -29,6 +29,31 @@
   function save(k, v) { state[k] = v; persist(); }
   persist(); // sync both copies on every page load
 
+  /* ---------- first-visit notice ---------- */
+  (function () {
+    var ack = document.querySelector('.ack');
+    if (!ack || load('ack', false)) return;
+    var btn = ack.querySelector('[data-ack]');
+    var prevFocus = document.activeElement;
+    ack.hidden = false;
+    document.documentElement.classList.add('ack-open');
+    setTimeout(function () { btn.focus(); }, 50);
+    function trap(e) {
+      if (e.key !== 'Tab') return;
+      var f = ack.querySelectorAll('a[href], button');
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    ack.addEventListener('keydown', trap);
+    btn.addEventListener('click', function () {
+      save('ack', Date.now());
+      ack.classList.add('closing');
+      document.documentElement.classList.remove('ack-open');
+      setTimeout(function () { ack.hidden = true; if (prevFocus && prevFocus.focus) prevFocus.focus(); }, 250);
+    });
+  })();
+
   /* ---------- toast ---------- */
   var toastEl = $('.toast'), toastT;
   function toast(msg) {
@@ -341,6 +366,7 @@
   modal.addEventListener('click', function (e) { if (e.target === modal) closeSearch(); });
 
   document.addEventListener('keydown', function (e) {
+    if (document.documentElement.classList.contains('ack-open')) return;
     var typing = /input|textarea|select/i.test(e.target.tagName) || e.target.isContentEditable;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); modal.hidden ? openSearch() : closeSearch(); return; }
     if (e.key === 'Escape') { if (!modal.hidden) closeSearch(); if (lb && !lb.hidden) lb.hidden = true; if (!bmPanel.hidden) bmPanel.hidden = true; return; }
